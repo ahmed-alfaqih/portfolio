@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Authentication Login | Ahmed Mahmoud Ali Al-Faqih</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/css/variables.css">
+  <link rel="stylesheet" href="./src/css/global.css">
+  <link rel="stylesheet" href="./src/css/components.css">
+</head>
+<body style="background: var(--bg-primary); display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 1.5rem;">
+
+  <div class="glass-card" style="max-width: 440px; width: 100%; padding: 2.5rem; background: var(--bg-secondary);">
+    <div style="text-align: center; margin-bottom: 2rem;">
+      <a href="./index.html" class="nav-brand" style="justify-content: center; margin-bottom: 1rem;">
+        <div class="nav-brand-icon" style="width: 48px; height: 48px; font-size: 1.25rem;">A</div>
+      </a>
+      <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Admin Login Portal</h2>
+      <p style="color: var(--text-muted); font-size: 0.95rem;">Enter your administrator username and password to access the Control Panel.</p>
+    </div>
+
+    <form id="standalone-login-form">
+      <div class="form-group">
+        <label class="form-label">Username / Email</label>
+        <input type="text" id="login-username" class="form-control" value="admin" required autofocus>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" id="login-password" class="form-control" value="password123" required>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; font-size: 0.85rem;">
+        <label style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); cursor: pointer;">
+          <input type="checkbox" checked style="accent-color: var(--primary);"> Remember Me
+        </label>
+        <a href="#" style="color: var(--primary-light);">Forgot Password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+        Sign In to Control Panel →
+      </button>
+    </form>
+
+    <div style="text-align: center; margin-top: 2rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+      <a href="./index.html" style="color: var(--text-muted); font-size: 0.9rem;">← Return to Main Portfolio</a>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script type="module">
+    import { store } from './src/js/store.js';
+    import { showToast } from './src/js/toast.js';
+
+    document.getElementById('standalone-login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('login-username').value.trim();
+      const pass = document.getElementById('login-password').value.trim();
+
+      const state = store.getState();
+      const creds = state.adminCredentials || { username: 'admin', password: 'password123' };
+
+      if (user === creds.username && pass === creds.password) {
+        sessionStorage.setItem('ahmed_admin_logged_in', 'true');
+        showToast('Authenticated successfully! Opening Control Panel...', 'success');
+        setTimeout(() => {
+          window.location.href = './admin.html';
+        }, 800);
+      } else {
+        showToast('Invalid Username or Password!', 'error');
+      }
+    });
+  </script>
+</body>
+</html>

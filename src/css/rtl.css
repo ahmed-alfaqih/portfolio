@@ -1,0 +1,64 @@
+/* ==========================================================================
+   RIGHT-TO-LEFT (RTL) STYLES FOR ARABIC LOCALIZATION
+   ========================================================================== */
+
+html[dir="rtl"] body {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+html[dir="rtl"] .nav-brand {
+  flex-direction: row;
+}
+
+html[dir="rtl"] .hero-badge-dot {
+  margin-left: 0.5rem;
+  margin-right: 0;
+}
+
+html[dir="rtl"] .typing-cursor {
+  margin-left: 0;
+  margin-right: 4px;
+}
+
+html[dir="rtl"] .timeline-item:nth-child(odd) {
+  padding-right: 0;
+  padding-left: 2.5rem;
+  text-align: left;
+}
+
+html[dir="rtl"] .timeline-item:nth-child(even) {
+  padding-left: 0;
+  padding-right: 2.5rem;
+  text-align: right;
+}
+
+html[dir="rtl"] .timeline-item:nth-child(odd) .timeline-dot {
+  right: auto;
+  left: -10px;
+}
+
+html[dir="rtl"] .timeline-item:nth-child(even) .timeline-dot {
+  left: auto;
+  right: -10px;
+}
+
+html[dir="rtl"] .contact-info-item {
+  flex-direction: row;
+}
+
+html[dir="rtl"] .toast {
+  animation: slideInLeft 0.3s forwards ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

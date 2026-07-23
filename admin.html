@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Control Panel CMS | Ahmed Mahmoud Ali Al-Faqih</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./src/css/variables.css">
+  <link rel="stylesheet" href="./src/css/global.css">
+  <link rel="stylesheet" href="./src/css/components.css">
+  <link rel="stylesheet" href="./src/css/layout.css">
+</head>
+<body style="background: var(--bg-primary); min-height: 100vh; padding: 2rem 0;">
+
+  <div class="container">
+    <!-- Admin Header Bar -->
+    <div class="glass-card" style="display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 2rem; margin-bottom: 2.5rem; background: var(--bg-secondary);">
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <a href="./index.html" class="nav-brand">
+          <div class="nav-brand-icon">A</div>
+          <span>Ahmed Al-Faqih CMS</span>
+        </a>
+        <span class="tag tag-emerald">● System Online</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <button class="btn btn-secondary btn-sm" id="theme-toggle">🌙 Theme</button>
+        <a href="./index.html" class="btn btn-secondary btn-sm" target="_blank">View Live Site ↗</a>
+        <a href="./login.html" class="btn btn-secondary btn-sm" style="color: #ef4444;">Logout 🚪</a>
+      </div>
+    </div>
+
+    <!-- Admin Welcome Header -->
+    <div style="margin-bottom: 2rem;">
+      <h1 style="font-size: 2.2rem; margin-bottom: 0.5rem;">Comprehensive Website Control Panel</h1>
+      <p style="color: var(--text-muted);">Full CRUD management for 100% of website sections: Profile, Skills, Projects, Experience, Certificates, Services, Blog, Messages, and Security Settings.</p>
+    </div>
+
+    <!-- Metrics Row -->
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1.25rem; margin-bottom: 2.5rem;">
+      <div class="glass-card" style="padding: 1.25rem; text-align: center;">
+        <div class="achievement-number" id="cms-proj-count" style="font-size: 2.2rem; color: var(--primary-light);">0</div>
+        <div style="color: var(--text-muted); font-weight: 600; font-size: 0.85rem;">Projects</div>
+      </div>
+      <div class="glass-card" style="padding: 1.25rem; text-align: center;">
+        <div class="achievement-number" id="cms-blog-count" style="font-size: 2.2rem; color: var(--accent-cyan);">0</div>
+        <div style="color: var(--text-muted); font-weight: 600; font-size: 0.85rem;">Articles</div>
+      </div>
+      <div class="glass-card" style="padding: 1.25rem; text-align: center;">
+        <div class="achievement-number" id="cms-cert-count" style="font-size: 2.2rem; color: var(--accent-emerald);">0</div>
+        <div style="color: var(--text-muted); font-weight: 600; font-size: 0.85rem;">Certificates</div>
+      </div>
+      <div class="glass-card" style="padding: 1.25rem; text-align: center;">
+        <div class="achievement-number" id="cms-serv-count" style="font-size: 2.2rem; color: #a855f7;">0</div>
+        <div style="color: var(--text-muted); font-weight: 600; font-size: 0.85rem;">Services</div>
+      </div>
+      <div class="glass-card" style="padding: 1.25rem; text-align: center;">
+        <div class="achievement-number" id="cms-msg-count" style="font-size: 2.2rem; color: #f59e0b;">0</div>
+        <div style="color: var(--text-muted); font-weight: 600; font-size: 0.85rem;">Project Orders</div>
+      </div>
+    </div>
+
+    <!-- CMS Tabs Header -->
+    <div class="glass-card" style="padding: 2rem; background: var(--bg-secondary);">
+      <div class="tabs-header" style="margin-bottom: 2rem; flex-wrap: wrap;">
+        <button class="tab-btn active" data-atab="projects">Projects CMS</button>
+        <button class="tab-btn" data-atab="profile">Profile & Security</button>
+        <button class="tab-btn" data-atab="skills">Skills</button>
+        <button class="tab-btn" data-atab="services">Services</button>
+        <button class="tab-btn" data-atab="experience">Experience</button>
+        <button class="tab-btn" data-atab="blog">Technical Blog</button>
+        <button class="tab-btn" data-atab="certificates">Certificates</button>
+        <button class="tab-btn" data-atab="messages">Client Orders</button>
+        <button class="tab-btn" data-atab="settings">Settings</button>
+      </div>
+
+      <!-- Tab 1: Manage Projects -->
+      <div class="admin-tab-content" id="atab-projects" style="display: block;">
+        <h3 style="color: var(--primary-light); margin-bottom: 1.25rem;">Add New Portfolio Project / System</h3>
+        <form id="cms-add-project-form" style="background: var(--bg-tertiary); padding: 1.75rem; border-radius: var(--radius-md); margin-bottom: 2.5rem;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label">Project / System Name</label>
+              <input type="text" id="p-name" class="form-control" placeholder="e.g. Multi-Tenant ERP System" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <input type="text" id="p-cat" class="form-control" placeholder="Laravel/PHP or Security" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Short Description</label>
+            <input type="text" id="p-desc" class="form-control" placeholder="Brief summary for project card" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Technologies (comma separated)</label>
+            <input type="text" id="p-tech" class="form-control" placeholder="Laravel, PHP, MySQL, Docker">
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label">GitHub URL</label>
+              <input type="url" id="p-github" class="form-control" placeholder="https://github.com/...">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Live Demo URL</label>
+              <input type="url" id="p-demo" class="form-control" placeholder="https://demo.ahmedalfaqih.dev">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Publish New Project</button>
+        </form>
+
+        <h4>Existing Portfolio Projects</h4>
+        <div id="cms-projects-list" style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem;"></div>
+      </div>
+
+      <!-- Tab 2: Profile Info & Security -->
+      <div class="admin-tab-content" id="atab-profile" style="display: none;">
+        <h3 style="color: var(--primary-light); margin-bottom: 1.25rem;">Edit Personal Profile, Bio & Security Credentials</h3>
+        <form id="cms-profile-form" style="background: var(--bg-tertiary); padding: 1.75rem; border-radius: var(--radius-md);">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label">Full Name</label>
+              <input type="text" id="prof-name" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Professional Title</label>
+              <input type="text" id="prof-title" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Profile Picture Image URL / Path</label>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+              <input type="text" id="prof-avatar" class="form-control" placeholder="./assets/images/profile.png" required style="flex-grow: 1;">
+              <img id="prof-avatar-preview" src="./assets/images/profile.png" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary-light);">
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <input type="email" id="prof-email" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <input type="text" id="prof-phone" class="form-control" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Biography / Objective</label>
+            <textarea id="prof-bio" class="form-control" style="min-height: 100px;" required></textarea>
+          </div>
+          <div style="border-top: 1px solid var(--border-color); margin: 2rem 0; padding-top: 1.5rem;">
+            <h4 style="color: var(--primary-light); margin-bottom: 1rem;">Security & Login Credentials Settings</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-bottom: 1.25rem;">
+              <div class="form-group">
+                <label class="form-label">Username / Login ID</label>
+                <input type="text" id="prof-username-setting" class="form-control" value="admin" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">New Password</label>
+                <input type="password" id="prof-password-setting" class="form-control" placeholder="Enter new password (optional)">
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">Save Profile & Security Changes</button>
+        </form>
+      </div>
+
+      <!-- Tab 3: Skills CMS -->
+      <div class="admin-tab-content" id="atab-skills" style="display: none;">
+        <h3 style="color: var(--primary-light); margin-bottom: 1.25rem;">Manage Technical Skills & Levels</h3>
+        <form id="cms-add-skill-form" style="background: var(--bg-tertiary); padding: 1.75rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <input type="text" id="sk-category" class="form-control" placeholder="Programming Languages" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Skill Name</label>
+              <input type="text" id="sk-name" class="form-control" placeholder="PHP / Laravel" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Proficiency Level (%)</label>
+              <input type="number" id="sk-level" class="form-control" min="1" max="100" value="90" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add Technical Skill</button>
+        </form>
+        <div id="cms-skills-list" style="display: flex; flex-direction: column; gap: 1.5rem;"></div>
+      </div>
+
+      <!-- Tab 4: Services CMS -->
+      <div class="admin-tab-content" id="atab-services" style="display: none;">
+        <h3 style="color: var(--primary-light); margin-bottom: 1.25rem;">Manage Software Services</h3>
+        <form id="cms-add-service-form" style="background: var(--bg-tertiary); padding: 1.75rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+          <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label">Icon (Emoji / Text)</label>
+              <input type="text" id="serv-icon" class="form-control" value="⚡" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Service Title</label>
+              <input type="text" id="serv-title" class="form-control" placeholder="Laravel Web Development" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Service Description</label>
+            <input type="text" id="serv-desc" class="form-control" placeholder="Description of service offered..." required>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add Software Service</button>
+        </form>
+        <div id="cms-services-list" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+      </div>
+
+      <!-- Tab 5: Experience Timeline CMS -->
+      <div class="admin-tab-content" id="atab-experience" style="display: none;">
+        <h3 style="color: var(--primary-light); margin-bottom: 1.25rem;">Manage Experience Timeline</h3>
+        <form id="cms-add-experience-form" style="background: var(--bg-tertiary); padding: 1.75rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label">Period / Year Range</label>
+              <input type="text" id="exp-period" class="form-control" placeholder="2024 - Present" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Title / Role</label>
+              <input type="text" id="exp-title" class="form-control" placeholder="Backend Engineer" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Organization / Entity</label>
+            <input type="text" id="exp-org" class="form-control" placeholder="Independent Software Engineering" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <textarea id="exp-desc" class="form-control" placeholder="Details of role and achievements..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add Experience Milestone</button>
+        </form>
+        <div id="cms-experience-list" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+      </div>
+
+      <!-- Tab 6: Blog CMS -->
+      <div class="admin-tab-content" id="atab-blog" style="display: none;">
+        <h3 style="color: var(--primary-light); margin-bottom: 1.25rem;">Publish Technical Article</h3>
+        <form id="cms-add-blog-form" style="background: var(--bg-tertiary); padding: 1.75rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+          <div class="form-group">
+            <label class="form-label">Article Title</label>
+            <input type="text" id="b-title" class="form-control" placeholder="e.g. Asynchronous Microservices in PHP 8.3" required>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label">Category</label>
+              <input type="text" id="b-cat" class="form-control" placeholder="Laravel" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Read Time</label>
+              <input type="text" id="b-time" class="form-control" value="5 min read" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Summary</label>
+            <input type="text" id="b-summary" class="form-control" placeholder="Brief takeaways..." required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Markdown Article Content</label>
+            <textarea id="b-content" class="form-control" style="min-height: 140px;" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Publish Article</button>
+        </form>
+        <div id="cms-blog-list" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+      </div>
+
+      <!-- Tab 7: Certificates -->
+      <div class="admin-tab-content" id="atab-certificates" style="display: none;">
+        <h3 style="color: var(--primary-light); margin-bottom: 1.25rem;">Manage Certificates</h3>
+        <form id="cms-add-cert-form" style="background: var(--bg-tertiary); padding: 1.75rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label">Certificate Title</label>
+              <input type="text" id="c-title" class="form-control" placeholder="e.g. AWS Certified Solutions Architect" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Issuer</label>
+              <input type="text" id="c-issuer" class="form-control" placeholder="Amazon Web Services" required>
+            </div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+            <div class="form-group">
+              <label class="form-label">Year / Date</label>
+              <input type="text" id="c-date" class="form-control" placeholder="2025" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Credential ID</label>
+              <input type="text" id="c-id" class="form-control" placeholder="AWS-99201">
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary">+ Add Certificate</button>
+        </form>
+        <div id="cms-cert-list" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+      </div>
+
+      <!-- Tab 8: Messages Inbox -->
+      <div class="admin-tab-content" id="atab-messages" style="display: none;">
+        <h3 style="color: var(--primary-light); margin-bottom: 1.25rem;">Client Project Requests & Messages</h3>
+        <div id="cms-messages-list" style="display: flex; flex-direction: column; gap: 1.25rem;"></div>
+      </div>
+
+      <!-- Tab 9: Settings -->
+      <div class="admin-tab-content" id="atab-settings" style="display: none;">
+        <h3 style="color: var(--primary-light); margin-bottom: 1.25rem;">Website Data Management</h3>
+        <div style="background: var(--bg-tertiary); padding: 1.75rem; border-radius: var(--radius-md);">
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Reset all portfolio database state back to default initial seed data.</p>
+          <button class="btn btn-secondary" id="cms-reset-btn" style="color: #ef4444; border-color: #ef4444;">
+            ⚠️ Reset All Data to Default Seeds
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container"></div>
+
+  <script type="module">
+    import { store } from './src/js/store.js';
+    import { showToast } from './src/js/toast.js';
+    import { initTheme } from './src/js/theme.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      const state = store.getState();
+      renderCMS(state);
+
+      store.subscribe((newState) => renderCMS(newState));
+
+      // Tab switching
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.admin-tab-content');
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tabName = btn.getAttribute('data-atab');
+          tabBtns.forEach(b => b.classList.remove('active'));
+          tabContents.forEach(c => c.style.display = 'none');
+          btn.classList.add('active');
+          const target = document.getElementById(`atab-${tabName}`);
+          if (target) target.style.display = 'block';
+        });
+      });
+    });
+
+    function renderCMS(state) {
+      document.getElementById('cms-proj-count').textContent = state.projects.length;
+      document.getElementById('cms-blog-count').textContent = state.blogPosts.length;
+      document.getElementById('cms-cert-count').textContent = state.certificates.length;
+      document.getElementById('cms-serv-count').textContent = (state.services || []).length;
+      document.getElementById('cms-msg-count').textContent = state.messages.length;
+
+      // Populate Profile Form
+      const p = state.personalInfo;
+      const creds = state.adminCredentials || { username: 'admin', password: 'password123' };
+
+      document.getElementById('prof-name').value = p.name || '';
+      document.getElementById('prof-title').value = p.title || '';
+      document.getElementById('prof-email').value = p.email || '';
+      document.getElementById('prof-phone').value = p.phone || '';
+      document.getElementById('prof-bio').value = p.bio || '';
+      document.getElementById('prof-avatar').value = p.avatarUrl || './assets/images/profile.png';
+      document.getElementById('prof-avatar-preview').src = p.avatarUrl || './assets/images/profile.png';
+      document.getElementById('prof-username-setting').value = creds.username || 'admin';
+
+      // Profile Submit
+      document.getElementById('cms-profile-form').onsubmit = (e) => {
+        e.preventDefault();
+        store.state.personalInfo.name = document.getElementById('prof-name').value;
+        store.state.personalInfo.title = document.getElementById('prof-title').value;
+        store.state.personalInfo.email = document.getElementById('prof-email').value;
+        store.state.personalInfo.phone = document.getElementById('prof-phone').value;
+        store.state.personalInfo.bio = document.getElementById('prof-bio').value;
+        store.state.personalInfo.avatarUrl = document.getElementById('prof-avatar').value;
+        document.getElementById('prof-avatar-preview').src = document.getElementById('prof-avatar').value;
+
+        const newUsername = document.getElementById('prof-username-setting').value.trim();
+        const newPassword = document.getElementById('prof-password-setting').value.trim();
+
+        if (newUsername || newPassword) {
+          store.updateAdminCredentials(newUsername, newPassword);
+        } else {
+          store.saveState();
+        }
+
+        showToast('Profile & Security Credentials updated!', 'success');
+      };
+
+      // Projects List
+      const projContainer = document.getElementById('cms-projects-list');
+      projContainer.innerHTML = state.projects.map(proj => `
+        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-sm);">
+          <div>
+            <strong>${proj.name}</strong> <span class="tag" style="margin-left:0.5rem;">${proj.category}</span>
+          </div>
+          <button class="btn btn-ghost btn-sm del-proj-btn" data-id="${proj.id}" style="color: #ef4444;">Delete 🗑️</button>
+        </div>
+      `).join('');
+
+      projContainer.querySelectorAll('.del-proj-btn').forEach(btn => {
+        btn.onclick = () => {
+          store.deleteProject(btn.getAttribute('data-id'));
+          showToast('Project deleted', 'info');
+        };
+      });
+
+      // Add Project
+      document.getElementById('cms-add-project-form').onsubmit = (e) => {
+        e.preventDefault();
+        const newProj = {
+          name: document.getElementById('p-name').value,
+          category: document.getElementById('p-cat').value,
+          shortDescription: document.getElementById('p-desc').value,
+          technologies: document.getElementById('p-tech').value.split(',').map(t => t.trim()),
+          githubUrl: document.getElementById('p-github').value,
+          liveDemoUrl: document.getElementById('p-demo').value,
+          image: './assets/images/project_laravel_erp.png',
+          overview: document.getElementById('p-desc').value
+        };
+        store.addProject(newProj);
+        showToast('New project published live!', 'success');
+      };
+
+      // Skills List & Add
+      const skillsContainer = document.getElementById('cms-skills-list');
+      skillsContainer.innerHTML = (state.skills || []).map(cat => `
+        <div style="background: var(--bg-tertiary); padding: 1.25rem; border-radius: var(--radius-md);">
+          <h4 style="color: var(--primary-light); margin-bottom: 0.75rem;">⚡ ${cat.category}</h4>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            ${cat.items.map(sk => `
+              <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-secondary); padding: 0.65rem 1rem; border-radius: var(--radius-sm);">
+                <span><strong>${sk.name}</strong> (${sk.level}%)</span>
+                <button class="btn btn-ghost btn-sm del-skill-btn" data-cat="${cat.category}" data-name="${sk.name}" style="color: #ef4444;">Delete 🗑️</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      skillsContainer.querySelectorAll('.del-skill-btn').forEach(btn => {
+        btn.onclick = () => {
+          store.deleteSkill(btn.getAttribute('data-cat'), btn.getAttribute('data-name'));
+          showToast('Skill deleted', 'info');
+        };
+      });
+
+      document.getElementById('cms-add-skill-form').onsubmit = (e) => {
+        e.preventDefault();
+        const skill = {
+          category: document.getElementById('sk-category').value,
+          name: document.getElementById('sk-name').value,
+          level: document.getElementById('sk-level').value
+        };
+        store.addSkill(skill);
+        showToast('Technical skill added!', 'success');
+      };
+
+      // Services List & Add
+      const servContainer = document.getElementById('cms-services-list');
+      servContainer.innerHTML = (state.services || []).map(serv => `
+        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-sm);">
+          <div>
+            <span>${serv.icon} <strong>${serv.title}</strong></span>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">${serv.description}</p>
+          </div>
+          <button class="btn btn-ghost btn-sm del-serv-btn" data-id="${serv.id}" style="color: #ef4444;">Delete 🗑️</button>
+        </div>
+      `).join('');
+
+      servContainer.querySelectorAll('.del-serv-btn').forEach(btn => {
+        btn.onclick = () => {
+          store.deleteService(btn.getAttribute('data-id'));
+          showToast('Service deleted', 'info');
+        };
+      });
+
+      document.getElementById('cms-add-service-form').onsubmit = (e) => {
+        e.preventDefault();
+        const service = {
+          icon: document.getElementById('serv-icon').value,
+          title: document.getElementById('serv-title').value,
+          description: document.getElementById('serv-desc').value
+        };
+        store.addService(service);
+        showToast('Service added live!', 'success');
+      };
+
+      // Experience List & Add
+      const expContainer = document.getElementById('cms-experience-list');
+      expContainer.innerHTML = (state.experience || []).map((exp, idx) => `
+        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-sm);">
+          <div>
+            <strong>${exp.title}</strong> (${exp.period}) - <span style="color:var(--text-dim);">${exp.organization}</span>
+          </div>
+          <button class="btn btn-ghost btn-sm del-exp-btn" data-idx="${idx}" style="color: #ef4444;">Delete 🗑️</button>
+        </div>
+      `).join('');
+
+      expContainer.querySelectorAll('.del-exp-btn').forEach(btn => {
+        btn.onclick = () => {
+          store.deleteExperience(parseInt(btn.getAttribute('data-idx')));
+          showToast('Experience milestone deleted', 'info');
+        };
+      });
+
+      document.getElementById('cms-add-experience-form').onsubmit = (e) => {
+        e.preventDefault();
+        const exp = {
+          period: document.getElementById('exp-period').value,
+          title: document.getElementById('exp-title').value,
+          organization: document.getElementById('exp-org').value,
+          description: document.getElementById('exp-desc').value
+        };
+        store.addExperience(exp);
+        showToast('Experience milestone added!', 'success');
+      };
+
+      // Blog List & Add
+      const blogContainer = document.getElementById('cms-blog-list');
+      blogContainer.innerHTML = state.blogPosts.map(post => `
+        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-sm);">
+          <div>
+            <strong>${post.title}</strong> <span class="tag tag-cyan" style="margin-left:0.5rem;">${post.category}</span>
+          </div>
+          <button class="btn btn-ghost btn-sm del-blog-btn" data-id="${post.id}" style="color: #ef4444;">Delete 🗑️</button>
+        </div>
+      `).join('');
+
+      blogContainer.querySelectorAll('.del-blog-btn').forEach(btn => {
+        btn.onclick = () => {
+          store.deleteBlogPost(btn.getAttribute('data-id'));
+          showToast('Article deleted', 'info');
+        };
+      });
+
+      document.getElementById('cms-add-blog-form').onsubmit = (e) => {
+        e.preventDefault();
+        const newPost = {
+          title: document.getElementById('b-title').value,
+          category: document.getElementById('b-cat').value,
+          readTime: document.getElementById('b-time').value,
+          summary: document.getElementById('b-summary').value,
+          content: document.getElementById('b-content').value,
+          tags: [document.getElementById('b-cat').value]
+        };
+        store.addBlogPost(newPost);
+        showToast('Article published live!', 'success');
+      };
+
+      // Certificates List & Add
+      const certContainer = document.getElementById('cms-cert-list');
+      certContainer.innerHTML = state.certificates.map(cert => `
+        <div style="display: flex; justify-content: space-between; align-items: center; background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-sm);">
+          <div>
+            <strong>${cert.title}</strong> <span class="tag tag-emerald" style="margin-left:0.5rem;">${cert.issuer}</span>
+          </div>
+          <button class="btn btn-ghost btn-sm del-cert-btn" data-id="${cert.id}" style="color: #ef4444;">Delete 🗑️</button>
+        </div>
+      `).join('');
+
+      certContainer.querySelectorAll('.del-cert-btn').forEach(btn => {
+        btn.onclick = () => {
+          store.deleteCertificate(btn.getAttribute('data-id'));
+          showToast('Certificate deleted', 'info');
+        };
+      });
+
+      document.getElementById('cms-add-cert-form').onsubmit = (e) => {
+        e.preventDefault();
+        const newCert = {
+          title: document.getElementById('c-title').value,
+          issuer: document.getElementById('c-issuer').value,
+          date: document.getElementById('c-date').value,
+          credentialId: document.getElementById('c-id').value,
+          description: 'Certified proficiency',
+          badgeColor: 'cyan'
+        };
+        store.addCertificate(newCert);
+        showToast('Certificate added live!', 'success');
+      };
+
+      // Messages List
+      const msgContainer = document.getElementById('cms-messages-list');
+      if (state.messages.length === 0) {
+        msgContainer.innerHTML = '<p style="color: var(--text-muted);">Inbox is empty.</p>';
+      } else {
+        msgContainer.innerHTML = state.messages.map(msg => `
+          <div style="background: var(--bg-tertiary); padding: 1.25rem; border-radius: var(--radius-md); border-left: 4px solid var(--primary);">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+              <strong>${msg.name} (&lt;${msg.email}&gt;)</strong>
+              <span style="font-size:0.8rem; color:var(--text-muted);">${msg.date}</span>
+            </div>
+            <div style="color: var(--primary-light); font-weight:600; margin-bottom:0.5rem;">Subject: ${msg.subject}</div>
+            <p style="color: var(--text-muted); font-size:0.95rem; line-height:1.5;">${msg.message}</p>
+            <div style="display:flex; justify-content:flex-end; margin-top:1rem;">
+              <button class="btn btn-ghost btn-sm del-msg-btn" data-id="${msg.id}" style="color:#ef4444;">Delete</button>
+            </div>
+          </div>
+        `).join('');
+
+        msgContainer.querySelectorAll('.del-msg-btn').forEach(btn => {
+          btn.onclick = () => {
+            store.deleteMessage(btn.getAttribute('data-id'));
+            showToast('Message deleted', 'info');
+          };
+        });
+      }
+
+      // Reset
+      document.getElementById('cms-reset-btn').onclick = () => {
+        if (confirm('Reset all website state back to default seed data?')) {
+          store.resetToDefault();
+          showToast('Portfolio reset to initial seed data!', 'success');
+        }
+      };
+    }
+  </script>
+</body>
+</html>

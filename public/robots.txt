@@ -1,0 +1,5 @@
+# Robots.txt for Ahmed Mahmoud Ali Al-Faqih Portfolio
+User-agent: *
+Allow: /
+
+Sitemap: https://ahmedalfaqih.dev/sitemap.xml

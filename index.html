@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmed Mahmoud Ali Al-Faqih | Software Developer & Backend Engineer</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Official enterprise portfolio of Ahmed Mahmoud Ali Al-Faqih, Software Developer specializing in Laravel, PHP, Python, C++, MySQL backend engineering, and Cybersecurity.">
+  <meta name="keywords" content="Ahmed Mahmoud Ali Al-Faqih, Software Developer, Backend Developer, Laravel Developer, PHP, Cybersecurity, Python, C++, MySQL, REST API, Portfolio">
+  <meta name="author" content="Ahmed Mahmoud Ali Al-Faqih">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://ahmedalfaqih.dev/">
+
+  <!-- Multilingual SEO Hreflang Tags -->
+  <link rel="alternate" hreflang="en" href="https://ahmedalfaqih.dev/?lang=en" />
+  <link rel="alternate" hreflang="ar" href="https://ahmedalfaqih.dev/?lang=ar" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ahmedalfaqih.dev/">
+  <meta property="og:title" content="Ahmed Mahmoud Ali Al-Faqih | Software Developer & Backend Engineer">
+  <meta property="og:description" content="Software Developer specializing in resilient backend architecture, Laravel, Python, C++, MySQL, and Cybersecurity principles.">
+  <meta property="og:image" content="./assets/images/profile.png">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ahmed Mahmoud Ali Al-Faqih | Software Developer">
+  <meta name="twitter:description" content="Portfolio of Ahmed Mahmoud Ali Al-Faqih - Software Developer & Cybersecurity Bachelor's Student.">
+  <meta name="twitter:image" content="./assets/images/profile.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="./src/css/variables.css">
+  <link rel="stylesheet" href="./src/css/global.css">
+  <link rel="stylesheet" href="./src/css/components.css">
+  <link rel="stylesheet" href="./src/css/layout.css">
+
+  <!-- Structured Data (Schema.org JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ahmed Mahmoud Ali Al-Faqih",
+    "jobTitle": "Software Developer",
+    "alumniOf": "Cybersecurity Studies",
+    "knowsAbout": ["Software Engineering", "Laravel", "PHP", "Python", "C++", "MySQL", "Cybersecurity", "REST APIs"],
+    "url": "https://ahmedalfaqih.dev"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <div class="container">
+      <a href="#hero" class="nav-brand">
+        <div class="nav-brand-icon">A</div>
+        <span data-i18n="nav_brand">Ahmed Al-Faqih</span>
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about" class="nav-link" data-i18n="nav_about">About</a></li>
+        <li><a href="#skills" class="nav-link" data-i18n="nav_skills">Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-i18n="nav_projects">Projects</a></li>
+        <li><a href="#timeline" class="nav-link" data-i18n="nav_experience">Experience</a></li>
+        <li><a href="#certificates" class="nav-link" data-i18n="nav_certificates">Certificates</a></li>
+        <li><a href="#services" class="nav-link" data-i18n="nav_services">Services</a></li>
+        <li><a href="#estimator" class="nav-link" data-i18n="nav_estimator">Project Estimator</a></li>
+        <li><a href="#blog" class="nav-link" data-i18n="nav_blog">Blog</a></li>
+        <li><a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <!-- Language Switcher -->
+        <div style="display: flex; gap: 0.35rem; align-items: center; margin-right: 0.5rem; margin-left: 0.5rem;">
+          <button class="tag lang-btn tag-cyan" data-lang="en" style="cursor: pointer; padding: 0.25rem 0.55rem; font-weight: bold;">EN</button>
+          <button class="tag lang-btn" data-lang="ar" style="cursor: pointer; padding: 0.25rem 0.55rem; font-weight: bold;">عربي</button>
+        </div>
+
+        <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Dark/Light Mode">🌙</button>
+        <a href="#contact" class="btn btn-primary btn-sm" data-i18n="hire_me">Request a Project</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg-glow"></div>
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          <span data-i18n="hero_available">Available for Custom Software Systems & Web Applications</span>
+        </div>
+        <h1 class="hero-title">
+          <span data-i18n="hero_greeting">Hello, I'm</span> <br>
+          <span class="gradient-text" id="hero-name" data-i18n="hero_name">Ahmed Mahmoud Ali Al-Faqih</span>
+        </h1>
+        <div class="hero-subtitle">
+          <span id="hero-typing-title">Software Developer</span><span class="typing-cursor"></span>
+        </div>
+        <p class="hero-description" id="hero-bio" data-i18n="hero_description">
+          Bachelor's student in Cybersecurity specializing in Software Development & Backend Engineering. I engineer secure, high-performance web applications, enterprise ERP systems, and custom backend APIs.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary btn-lg"><span data-i18n="view_projects">View Projects</span> →</a>
+          <a href="#estimator" class="btn btn-secondary btn-lg"><span>Calculate Project Estimate</span> 🧮</a>
+          <a href="#contact" class="btn btn-ghost btn-lg" data-i18n="contact_me">Request a Project</a>
+        </div>
+      </div>
+
+      <div class="hero-profile-container reveal">
+        <div class="hero-profile-frame">
+          <img src="./assets/images/profile.png" alt="Ahmed Mahmoud Ali Al-Faqih" class="hero-profile-img">
+        </div>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-indicator">
+      <span data-i18n="scroll_down">Scroll Down</span>
+      <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/></svg>
+    </a>
+  </section>
+
+  <!-- About Section -->
+  <section class="section" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge" data-i18n="about_badge">About Me</span>
+        <h2 class="section-title"><span data-i18n="about_title">Cybersecurity Foundations &</span> <span class="gradient-text" data-i18n="about_title_accent">Backend Engineering</span></h2>
+        <p class="section-description" data-i18n="about_subtitle">Building secure, scalable enterprise systems and web applications.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="glass-card reveal">
+          <h3 style="font-size: 1.6rem; margin-bottom: 1rem;" data-i18n="about_journey_title">Engineering Excellence & Software Systems</h3>
+          <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 1rem;" data-i18n="about_p1">
+            While my academic studies are centered around Cybersecurity, my core professional focus is developing custom software applications, backend services, and enterprise systems for clients and organizations.
+          </p>
+          <p style="color: var(--text-muted); line-height: 1.7;" data-i18n="about_p2">
+            I specialize in Laravel, PHP, Python, C++, and MySQL database optimization.
+          </p>
+        </div>
+
+        <div class="about-highlights reveal">
+          <div class="highlight-card">
+            <div class="highlight-icon">💻</div>
+            <div>
+              <h4 style="font-size: 1.05rem;" data-i18n="backend_dev">Backend Development</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="backend_dev_desc">High-speed APIs, MVC architecture & robust server logic.</p>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">🛡️</div>
+            <div>
+              <h4 style="font-size: 1.05rem;" data-i18n="secure_coding">Secure Coding</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="secure_coding_desc">OWASP compliance, threat auditing & XSS/SQLi defense.</p>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">✨</div>
+            <div>
+              <h4 style="font-size: 1.05rem;" data-i18n="clean_arch">Clean Architecture</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="clean_arch_desc">SOLID principles, design patterns & maintainable code.</p>
+            </div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">🚀</div>
+            <div>
+              <h4 style="font-size: 1.05rem;" data-i18n="cont_learning">Continuous Learning</h4>
+              <p style="font-size: 0.85rem; color: var(--text-muted);" data-i18n="cont_learning_desc">Constantly mastering next-gen web & cloud technologies.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section class="section" id="skills" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge" data-i18n="skills_badge">Technical Stack</span>
+        <h2 class="section-title"><span data-i18n="skills_title">Core Skills &</span> <span class="gradient-text" data-i18n="skills_title_accent">Competencies</span></h2>
+      </div>
+      <div class="skills-grid" id="skills-container"></div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge" data-i18n="projects_badge">Portfolio Showcase</span>
+        <h2 class="section-title"><span data-i18n="projects_title">Featured Software</span> <span class="gradient-text" data-i18n="projects_title_accent">Projects & Systems</span></h2>
+      </div>
+
+      <div class="projects-filter" id="projects-filter-container"></div>
+      <div class="projects-grid" id="projects-grid"></div>
+    </div>
+  </section>
+
+  <!-- Experience Timeline -->
+  <section class="section" id="timeline" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge" data-i18n="timeline_badge">Milestones</span>
+        <h2 class="section-title"><span data-i18n="timeline_title">Learning & Career</span> <span class="gradient-text" data-i18n="timeline_title_accent">Journey</span></h2>
+      </div>
+      <div class="timeline" id="timeline-container"></div>
+    </div>
+  </section>
+
+  <!-- Certificates Section -->
+  <section class="section" id="certificates">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge" data-i18n="certificates_badge">Credentials</span>
+        <h2 class="section-title"><span data-i18n="certificates_title">Professional</span> <span class="gradient-text" data-i18n="certificates_title_accent">Certifications</span></h2>
+      </div>
+      <div class="skills-grid" id="certificates-container"></div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="section" id="services" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge" data-i18n="services_badge">Specialization</span>
+        <h2 class="section-title"><span data-i18n="services_title">Custom Software</span> <span class="gradient-text" data-i18n="services_title_accent">Development Services</span></h2>
+      </div>
+      <div class="skills-grid" id="services-container"></div>
+    </div>
+  </section>
+
+  <!-- Interactive Project Estimator Section -->
+  <section class="section" id="estimator">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge">Interactive Tool</span>
+        <h2 class="section-title"><span>Project Scope &</span> <span class="gradient-text">Cost Estimator</span></h2>
+        <p class="section-description">Calculate an instant estimated timeline and budget range for your custom system before submitting your order.</p>
+      </div>
+
+      <div class="glass-card reveal" style="padding: 2.5rem; max-width: 860px; margin: 0 auto; background: var(--bg-secondary);">
+        <form id="estimator-form">
+          <div style="margin-bottom: 1.5rem;">
+            <label class="form-label" style="font-weight: 700;">1. Select Primary System Type</label>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 0.75rem;">
+              <label class="est-option-card">
+                <input type="radio" name="est-type" value="laravel-erp" checked>
+                <span>Enterprise ERP / Web System</span>
+              </label>
+              <label class="est-option-card">
+                <input type="radio" name="est-type" value="rest-api">
+                <span>REST API & Backend Service</span>
+              </label>
+              <label class="est-option-card">
+                <input type="radio" name="est-type" value="custom-app">
+                <span>Custom Software Application</span>
+              </label>
+              <label class="est-option-card">
+                <input type="radio" name="est-type" value="db-audit">
+                <span>Database Design & Security Audit</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <label class="form-label" style="font-weight: 700;">2. Select Additional Required Modules</label>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 0.75rem;">
+              <label style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); cursor: pointer;">
+                <input type="checkbox" class="est-module" value="auth" checked> User Auth & RBAC Permissions
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); cursor: pointer;">
+                <input type="checkbox" class="est-module" value="multilang" checked> Arabic/English Multi-Language
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); cursor: pointer;">
+                <input type="checkbox" class="est-module" value="reports"> Automated Reports & PDF Generator
+              </label>
+              <label style="display: flex; align-items: center; gap: 0.5rem; color: var(--text-muted); cursor: pointer;">
+                <input type="checkbox" class="est-module" value="audit"> Security Audit & Hardening
+              </label>
+            </div>
+          </div>
+
+          <!-- Live Result Box -->
+          <div style="background: var(--bg-tertiary); padding: 1.5rem; border-radius: var(--radius-md); text-align: center; border: 1px solid var(--primary-light); margin-top: 2rem;">
+            <div style="color: var(--text-muted); font-size: 0.9rem; font-weight: 600;">Estimated Development Timeline & Cost</div>
+            <div style="font-size: 2rem; font-weight: 800; color: var(--primary-light); margin: 0.5rem 0;" id="est-result-price">
+              Estimated: $400 - $800
+            </div>
+            <div style="font-size: 0.95rem; color: var(--accent-emerald); font-weight: 600;" id="est-result-time">
+              ⏱️ Estimated Timeline: 2 - 3 Weeks
+            </div>
+            <button type="button" class="btn btn-primary" id="apply-est-btn" style="margin-top: 1.25rem;">
+              Transfer Estimate to Order Form ↓
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements Section -->
+  <section class="section" id="achievements" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge" data-i18n="achievements_badge">Metrics</span>
+        <h2 class="section-title"><span data-i18n="achievements_title">Key Achievement</span> <span class="gradient-text" data-i18n="achievements_title_accent">Counters</span></h2>
+      </div>
+      <div class="achievements-grid" id="achievements-container"></div>
+    </div>
+  </section>
+
+  <!-- GitHub Integration Section -->
+  <section class="section" id="github">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge" data-i18n="github_badge">Open Source</span>
+        <h2 class="section-title"><span data-i18n="github_title">GitHub Profile &</span> <span class="gradient-text" data-i18n="github_title_accent">Repositories</span></h2>
+      </div>
+      <div class="projects-grid" id="github-grid"></div>
+    </div>
+  </section>
+
+  <!-- Technical Blog Section -->
+  <section class="section" id="blog" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge" data-i18n="blog_badge">Articles & Insights</span>
+        <h2 class="section-title"><span data-i18n="blog_title">Technical</span> <span class="gradient-text" data-i18n="blog_title_accent">Blog</span></h2>
+      </div>
+
+      <div class="blog-toolbar reveal">
+        <div class="blog-search-box">
+          <span class="blog-search-icon">🔍</span>
+          <input type="text" id="blog-search-input" class="form-control" placeholder="Search technical articles or tags...">
+        </div>
+      </div>
+
+      <div class="blog-grid" id="blog-grid"></div>
+    </div>
+  </section>
+
+  <!-- Resume Section -->
+  <section class="section" id="resume">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge" data-i18n="resume_badge">Curriculum Vitae</span>
+        <h2 class="section-title"><span data-i18n="resume_title">Online</span> <span class="gradient-text" data-i18n="resume_title_accent">Resume</span></h2>
+      </div>
+
+      <div id="resume-container"></div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section class="section" id="contact" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-badge" data-i18n="contact_badge">Order a System / Contact</span>
+        <h2 class="section-title"><span data-i18n="contact_title">Request Your Custom</span> <span class="gradient-text" data-i18n="contact_title_accent">Software Project Today</span></h2>
+      </div>
+
+      <div class="contact-grid">
+        <div class="glass-card reveal">
+          <h3 style="font-size: 1.5rem; margin-bottom: 1rem;" data-i18n="contact_info">Contact Information</h3>
+          <p style="color: var(--text-muted); line-height: 1.6;" data-i18n="contact_desc">
+            Need a custom web application, enterprise system, API service, or database optimization? Submit your project requirements below.
+          </p>
+
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <div class="contact-info-icon">✉️</div>
+              <div>
+                <span style="font-size: 0.85rem; color: var(--text-dim);" data-i18n="email_address">Email Address</span>
+                <strong style="display: block; color: var(--text-main);">ahmed.alfaqih.dev@gmail.com</strong>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📞</div>
+              <div>
+                <span style="font-size: 0.85rem; color: var(--text-dim);" data-i18n="phone_number">Phone Number</span>
+                <strong style="display: block; color: var(--text-main);">+967 770 000 000</strong>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon">📍</div>
+              <div>
+                <span style="font-size: 0.85rem; color: var(--text-dim);" data-i18n="location">Location</span>
+                <strong style="display: block; color: var(--text-main);">Sana'a, Yemen</strong>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--border-color); display: flex; gap: 1rem;">
+            <button class="btn btn-secondary btn-sm" id="copy-email-btn">📋 <span data-i18n="copy_email">Copy Email</span></button>
+            <a href="https://github.com/ahmed-alfaqih" target="_blank" class="btn btn-ghost btn-sm">GitHub ↗</a>
+            <a href="https://linkedin.com/in/ahmed-alfaqih" target="_blank" class="btn btn-ghost btn-sm">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <div class="glass-card reveal">
+          <form id="contact-form">
+            <div class="form-group">
+              <label class="form-label" data-i18n="full_name">Full Name</label>
+              <input type="text" id="contact-name" class="form-control" placeholder="John Doe" required>
+              <div class="form-error">Please enter your name.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="email_address">Email Address</label>
+              <input type="email" id="contact-email" class="form-control" placeholder="john@example.com" required>
+              <div class="form-error">Please enter a valid email address.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="subject">Project Type / Subject</label>
+              <input type="text" id="contact-subject" class="form-control" placeholder="Enterprise Web Application" required>
+              <div class="form-error">Please enter a subject line.</div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" data-i18n="message">Project Details & Specifications</label>
+              <textarea id="contact-message" class="form-control" placeholder="Describe your system requirements, features, and timeline..." required></textarea>
+              <div class="form-error">Message must be at least 10 characters.</div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" data-i18n="send_message">
+              Submit Project Request →
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="nav-brand" style="margin-bottom: 1rem;">
+            <div class="nav-brand-icon">A</div>
+            <span data-i18n="nav_brand">Ahmed Al-Faqih</span>
+          </div>
+          <p style="color: var(--text-muted); max-width: 400px; font-size: 0.95rem; line-height: 1.6;">
+            Software Developer & Cybersecurity Bachelor's Student. Dedicated to building secure, high-performance web applications and enterprise systems.
+          </p>
+        </div>
+
+        <div>
+          <h4 style="color: var(--text-main); font-size: 1.1rem; margin-bottom: 1rem;">Quick Links</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.95rem;">
+            <li><a href="#about" style="color: var(--text-muted);" data-i18n="nav_about">About Me</a></li>
+            <li><a href="#projects" style="color: var(--text-muted);" data-i18n="nav_projects">Featured Projects</a></li>
+            <li><a href="#services" style="color: var(--text-muted);" data-i18n="nav_services">Services</a></li>
+            <li><a href="#estimator" style="color: var(--text-muted);" data-i18n="nav_estimator">Project Estimator</a></li>
+            <li><a href="#blog" style="color: var(--text-muted);" data-i18n="nav_blog">Technical Blog</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="color: var(--text-main); font-size: 1.1rem; margin-bottom: 1rem;">Connect</h4>
+          <ul style="list-style: none; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.95rem;">
+            <li><a href="https://github.com/ahmed-alfaqih" target="_blank" style="color: var(--text-muted);">GitHub Profile</a></li>
+            <li><a href="https://linkedin.com/in/ahmed-alfaqih" target="_blank" style="color: var(--text-muted);">LinkedIn Connect</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          © 2026 <strong>Ahmed Mahmoud Ali Al-Faqih</strong>. All rights reserved. Built with clean code & security.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="project-modal-overlay">
+    <div class="modal-container" id="project-modal-content"></div>
+  </div>
+
+  <div id="toast-container"></div>
+  <button class="back-to-top" id="back-to-top" title="Back to Top">↑</button>
+
+  <script type="module" src="./src/js/app.js"></script>
+</body>
+</html>
